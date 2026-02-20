@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jfinqa-helm"
+version = "0.1.0"
+description = "HELM plugin for JFinQA: Japanese Financial Numerical Reasoning QA Benchmark"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "ajtgjmdjp" }]
+requires-python = ">=3.9"
+dependencies = [
+    "crfm-helm>=0.5.0",
+    "datasets>=2.0",
+]
+keywords = ["helm", "benchmark", "japanese", "finance", "nlp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/ajtgjmdjp/jfinqa"
+Dataset = "https://huggingface.co/datasets/ajtgjmdjp/jfinqa"
+
+[project.entry-points.helm]
+jfinqa = "jfinqa_helm.run_specs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jfinqa_helm"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [".env", ".env.*", ".claude/"]
